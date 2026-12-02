@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph Client["Browser — React SPA (Vite build in htdocs/)"]
+        Router["React Router\n/:lang/:page"]
+        Layout["Layout\nSkipLink · Header · Footer"]
+        LangSw["LanguageSwitcher"]
+        Menu["MobileMenu"]
+        useLang["useLang hook\nhtml lang · title · meta · localStorage"]
+        Pages["Pages\nHome · Education · Subjects · Projects\nActivities · Plans · Contact · NotFound"]
+        Shared["Shared UI\nSection · Card · Timeline"]
+        Content["Content files\ncontent/kk.ts · ru.ts · en.ts\n(typed Content interface)"]
+        Form["ContactForm\nclient validation"]
+    end
+
+    subgraph Server["InfinityFree Apache + PHP"]
+        Htaccess[".htaccess\nHTTPS redirect · SPA fallback · security headers"]
+        PHP["contact.php\nvalidation · honeypot · rate limit"]
+        Store[("private/messages.log\nRequire all denied")]
+    end
+
+    Router --> Layout --> Pages --> Shared
+    Layout --> LangSw --> useLang
+    Layout --> Menu
+    Pages --> Content
+    LangSw --> Router
+    Pages --> Form
+    Form -- "POST JSON over HTTPS" --> PHP --> Store
+    Htaccess -. serves .-> Router

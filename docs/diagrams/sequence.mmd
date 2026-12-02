@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (React SPA)
+    participant LS as localStorage
+    participant A as Apache (InfinityFree)
+    participant P as contact.php
+    participant F as private/messages.log
+
+    V->>A: GET https://<sub>/en/projects
+    A-->>B: index.html + JS bundle (.htaccess fallback)
+    B->>B: Router reads :lang = en, :page = projects
+    B->>B: set <html lang="en">, <title>, meta description
+    V->>B: Click "RU" in LanguageSwitcher
+    B->>LS: setItem("lang", "ru")
+    B->>B: navigate("/ru/projects") and render ru content
+
+    V->>B: Open Contact, fill form, press Send
+    B->>B: Client validation (localized messages)
+    alt invalid input
+        B-->>V: Show validation message in active language
+    else valid input
+        B->>P: POST JSON {name, email, message, website(honeypot), lang}
+        P->>P: Check method, size, honeypot, rate limit, validate fields
+        alt server validation fails
+            P-->>B: 400 {error code}
+            B-->>V: Localized error message
+        else ok
+            P->>F: append JSON line (LOCK_EX)
+            P-->>B: 200 {ok: true}
+            B-->>V: Localized success message
+        end
+    end

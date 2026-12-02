@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Visitor
+actor "Teacher / Recruiter" as Reviewer
+actor Student
+Visitor <|-- Reviewer
+
+rectangle "Personal website (kk / ru / en)" {
+  usecase "View home & introduction" as UC1
+  usecase "Switch language" as UC2
+  usecase "View education" as UC3
+  usecase "View completed subjects" as UC4
+  usecase "View projects" as UC5
+  usecase "View activities & plans" as UC6
+  usecase "Send contact message" as UC7
+  usecase "Read privacy statement" as UC8
+  usecase "Read stored messages\n(File Manager)" as UC9
+  usecase "Validate input" as UC10
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC7
+Visitor --> UC8
+UC7 ..> UC10 : <<include>>
+Student --> UC9
+@enduml
