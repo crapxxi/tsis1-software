@@ -1,0 +1,20 @@
+Software Engineering - TSIS #01 - Turugeldiyev Alikhan
+
+Public HTTPS URL : https://alikhan-turugeldiyev.freehosting.dev/
+  Kazakh  : https://alikhan-turugeldiyev.freehosting.dev/kk
+  Russian : https://alikhan-turugeldiyev.freehosting.dev/ru
+  English : https://alikhan-turugeldiyev.freehosting.dev/en
+Repository        : https://github.com/crapxxi/tsis1-software
+Final commit      : <FILL: git rev-parse --short v1.0.0>
+Release tag       : v1.0.0
+Launch date       : 2026-12-02
+Vibe-coding tool  : Bolt.new (free plan) + Claude Code (Claude Opus 5.5)
+
+Test credentials  : none — the site has no login (authentication is out of scope, DD-04).
+
+Known limitations:
+- Content is rendered by JavaScript (React SPA); with JS disabled only a short notice is shown.
+- InfinityFree free hosting: shared IPs, occasional outages, anti-bot JS challenge blocks curl/non-browser clients.
+- Contact messages are stored in a protected file on the host (no e-mail notification; mail() is not used).
+- An unknown language prefix (e.g. /xx/) redirects to the visitor's language instead of showing 404.
+- LinkedIn blocks automated link checks (HTTP 999); the link works in a browser.
