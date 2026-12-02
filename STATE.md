@@ -17,13 +17,14 @@ Deadline: **2026-12-06 23:59:59** · Submit to kibo.kz.contact.01@gmail.com, sub
 
 ## Environment facts
 - Bolt.new: logged in in Chrome, **Free** plan (do not buy anything).
-- InfinityFree: student logged in 2026-12-02 (hosting account not yet created).
+- InfinityFree: student logged in 2026-12-02. Free plan chosen; account creation stopped at the human-verification CAPTCHA (student must solve it). Planned subdomain: name-based (e.g. alikhan-turugeldiyev), NOT the student ID.
 - Chrome extension connected (2026-12-02).
 
 ## Open questions for the student
 1. **Completed subjects** list was inferred (typical KBTU SITE IS years 1–2) — student must confirm/correct in site/src/content/*.ts.
 2. Kazakh spelling of the name (currently same Cyrillic as Russian).
 ## Student-only tasks
+0. Solve InfinityFree CAPTCHA at dash.infinityfree.com/accounts/create/free
 1. Manual user test with one other person (T6) + teacher checkpoint notes (T1 §10).
 
 ## If Bolt tokens run out
