@@ -15,8 +15,8 @@ export default function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isLang(langParam)) {
-      const tail = location.pathname.split('/').slice(2).join('/');
-      navigate(`/${lang}${tail ? `/${tail}` : ''}${location.search}`, { replace: true });
+      const rest = location.pathname.split('/').slice(isLang(langParam) ? 2 : 1).join('/');
+      navigate(`/${lang}${rest ? `/${rest}` : ''}${location.search}${location.hash}`, { replace: true });
       return;
     }
     document.documentElement.lang = langParam;
@@ -25,7 +25,8 @@ export default function LangProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore blocked storage; the URL still carries the language.
     }
-  }, [langParam, lang, location.pathname, location.search, navigate]);
+  }, [langParam, lang, location.pathname, location.search, location.hash, navigate]);
 
+  if (!isLang(langParam)) return null;
   return <LangContext.Provider value={lang}>{children}</LangContext.Provider>;
 }

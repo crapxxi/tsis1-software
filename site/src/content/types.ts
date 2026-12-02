@@ -124,6 +124,7 @@ export interface Content {
       success: string;
       error: string;
       networkError: string;
+      rateLimited: string;
     };
     direct: {
       title: string;

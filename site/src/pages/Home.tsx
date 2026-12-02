@@ -18,7 +18,7 @@ export default function Home() {
           <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
             {c.meta.siteTitle}
           </h1>
-          <p className="mt-3 flex items-center gap-1.5 text-slate-500" aria-label={c.home.location}>
+          <p className="mt-3 flex items-center gap-1.5 text-slate-500">
             <MapPin size={16} aria-hidden="true" />
             {c.home.location}
           </p>

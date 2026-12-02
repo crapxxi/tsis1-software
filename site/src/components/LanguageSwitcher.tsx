@@ -12,7 +12,6 @@ export default function LanguageSwitcher({ ariaLabel }: { ariaLabel: string }) {
 
   const switchTo = (next: string) => {
     if (!isLang(next) || next === lang) return;
-    window.localStorage.setItem('lang', next);
     const segments = location.pathname.split('/');
     segments[1] = next;
     navigate(segments.join('/') + location.search + location.hash, { replace: false });

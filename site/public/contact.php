@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 // Contact form endpoint (FR-09, NFR-05). Stores messages in private/ (web access denied).
+ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
@@ -44,6 +45,12 @@ if (!is_array($data)) {
 // Honeypot: real users never see the "website" field.
 if (!empty($data['website'])) {
     respond(400, ['ok' => false, 'error' => 'rejected']);
+}
+
+foreach (['name', 'email', 'message'] as $field) {
+    if (isset($data[$field]) && !is_string($data[$field])) {
+        respond(400, ['ok' => false, 'error' => 'invalid_' . $field]);
+    }
 }
 
 $name = trim((string)($data['name'] ?? ''));

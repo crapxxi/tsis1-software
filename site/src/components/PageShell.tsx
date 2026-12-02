@@ -21,7 +21,7 @@ export default function PageShell({ title, description, intro, hideHeading, chil
   }, [title, description, siteTitle]);
 
   return (
-    <main id="main" className="mx-auto w-full max-w-[960px] flex-1 px-4 sm:px-6 py-10 sm:py-14">
+    <main id="main" tabIndex={-1} className="focus:outline-none mx-auto w-full max-w-[960px] flex-1 px-4 sm:px-6 py-10 sm:py-14">
       {!hideHeading && (
         <Reveal>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">{title}</h1>

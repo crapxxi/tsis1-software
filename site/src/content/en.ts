@@ -193,6 +193,7 @@ const en: Content = {
       messageLength: 'Message must be between 10 and 2000 characters.',
     },
     status: {
+      rateLimited: 'Too many messages were sent. Please try again in an hour.',
       success: 'Your message has been sent. Thank you!',
       error: 'The message could not be sent. Please try again later.',
       networkError:

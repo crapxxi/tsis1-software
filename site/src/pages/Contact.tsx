@@ -5,7 +5,13 @@ import Reveal from '@/components/Reveal';
 import { useContent, useLang } from '@/lang/hooks';
 import { validateContact, type ContactErrors, type ContactValues } from '@/lib/validateContact';
 
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'network';
+type Status = 'idle' | 'sending' | 'success' | 'error' | 'network' | 'rateLimited';
+
+const SERVER_FIELD_ERRORS: Record<string, ContactErrors> = {
+  invalid_name: { name: 'nameLength' },
+  invalid_email: { email: 'emailInvalid' },
+  invalid_message: { message: 'messageLength' },
+};
 
 const EMPTY: ContactValues = { name: '', email: '', message: '', website: '' };
 
@@ -51,11 +57,15 @@ export default function Contact() {
       });
       // Require the endpoint's JSON contract: a 200 HTML page (e.g. no PHP) is not a success.
       const data: unknown = await res.json().catch(() => null);
-      if (res.ok && (data as { ok?: unknown } | null)?.ok === true) {
+      const body = data as { ok?: unknown; error?: unknown } | null;
+      if (res.ok && body?.ok === true) {
         setStatus('success');
         setValues(EMPTY);
+      } else if (typeof body?.error === 'string' && SERVER_FIELD_ERRORS[body.error]) {
+        setErrors(SERVER_FIELD_ERRORS[body.error]);
+        setStatus('idle');
       } else {
-        setStatus('error');
+        setStatus(res.status === 429 ? 'rateLimited' : 'error');
       }
     } catch {
       setStatus('network');
@@ -95,6 +105,7 @@ export default function Contact() {
                     autoComplete={autoComplete}
                     value={values[key]}
                     onChange={(e) => update(key)(e.target.value)}
+                    aria-required="true"
                     aria-invalid={err ? true : undefined}
                     aria-describedby={err ? `contact-${key}-error` : undefined}
                     className={`${inputClass} ${err ? 'border-red-600' : 'border-slate-300'}`}
@@ -133,9 +144,13 @@ export default function Contact() {
                 {c.contact.status.success}
               </p>
             )}
-            {(status === 'error' || status === 'network') && (
+            {(status === 'error' || status === 'network' || status === 'rateLimited') && (
               <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-red-800">
-                {status === 'error' ? c.contact.status.error : c.contact.status.networkError}
+                {status === 'network'
+                  ? c.contact.status.networkError
+                  : status === 'rateLimited'
+                    ? c.contact.status.rateLimited
+                    : c.contact.status.error}
               </p>
             )}
           </form>
