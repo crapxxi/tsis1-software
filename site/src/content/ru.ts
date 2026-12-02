@@ -7,7 +7,7 @@ const ru: Content = {
     educationTitle: 'Образование',
     subjectsTitle: 'Предметы',
     projectsTitle: 'Проекты',
-    activitiesTitle: 'Активность',
+    activitiesTitle: 'Деятельность',
     plansTitle: 'Планы',
     contactTitle: 'Контакты',
     notFoundTitle: 'Страница не найдена',
@@ -20,7 +20,7 @@ const ru: Content = {
     projectsDescription:
       'Бэкенд- и ИИ-проекты Алихана Туругельдиева: DIUM, learning-backend, learning-ai, kodta.me.',
     activitiesDescription:
-      'Активность Алихана Туругельдиева: увлечения, достижения и самостоятельная работа.',
+      'Деятельность Алихана Туругельдиева: увлечения, достижения и самостоятельная работа.',
     plansDescription:
       'Планы Алихана Туругельдиева: вычислительная физика и рост в сильного инженера-программиста.',
     contactDescription:
@@ -31,7 +31,7 @@ const ru: Content = {
     education: 'Образование',
     subjects: 'Предметы',
     projects: 'Проекты',
-    activities: 'Активность',
+    activities: 'Деятельность',
     plans: 'Планы',
     contact: 'Контакты',
   },
