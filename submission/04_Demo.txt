@@ -5,7 +5,7 @@ Public HTTPS URL : https://alikhan-turugeldiyev.freehosting.dev/
   Russian : https://alikhan-turugeldiyev.freehosting.dev/ru
   English : https://alikhan-turugeldiyev.freehosting.dev/en
 Repository        : https://github.com/crapxxi/tsis1-software
-Final commit      : <FILL: git rev-parse --short v1.0.0>
+Final commit      : dd68cdd
 Release tag       : v1.0.0
 Launch date       : 2026-12-02
 Vibe-coding tool  : Bolt.new (free plan) + Claude Code (Claude Opus 5.5)
