@@ -62,7 +62,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="hidden md:block">
+          <div className="ml-auto md:ml-0">
             <LanguageSwitcher ariaLabel={c.footer.langLabel} />
           </div>
 
@@ -86,9 +86,6 @@ export default function Header() {
                   {l.label}
                 </NavLink>
               ))}
-              <div className="mt-2 px-3">
-                <LanguageSwitcher ariaLabel={c.footer.langLabel} />
-              </div>
             </nav>
           </div>
         )}
