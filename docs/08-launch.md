@@ -8,9 +8,9 @@
 | Public URL | **https://alikhan-turugeldiyev.freehosting.dev/** (free subdomain; student ID deliberately not used in the name) |
 | Upload method | InfinityFree File Manager → `htdocs/` → *Upload & Extract* of `site/dist` zip |
 | HTTPS | Enabled; `.htaccess` 301-redirects http → https; certificate valid (TC-18) |
-| Release | Git tag `v1.0.0`, bundle `assets/index-CTcUyFNc.js` |
+| Release | Git tag `v1.0.0`, bundle `assets/index-BOfmi1XX.js` |
 | Launch date | 2026-12-02 |
-| Deploy history | v1 (first upload) → v1.1 (D-02 mobile switcher) → v1.0.0 final (D-03 RU term) |
+| Deploy history | v1 (first upload) → v1.1 (D-02 mobile switcher) → v1.2 (D-03 RU term) → v1.0.0 final (agentic-review fixes R-01…R-07) |
 
 ### Steps
 1. `cd site && npm ci && npm run build`

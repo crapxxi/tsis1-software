@@ -110,4 +110,26 @@ valid ×5 → 200 {"ok":true}; 6th → 429 {"ok":false,"error":"rate_limited"}
 
 ## E6 · Agentic code review
 
-_Filled in below after the review agent finished; each finding was verified against the code._
+**Exact prompt to the review agent (Claude Code general-purpose sub-agent, Opus 5.5):**
+> You are a senior reviewer. Review the code in site/ (Vite + React + TS SPA plus site/public/contact.php and site/public/.htaccess, deployed to InfinityFree Apache/PHP shared hosting) against the requirements in docs/01-requirements.md (FR-01..FR-11, NFR-01..NFR-09, AC-01..AC-13) and the design in docs/03-design.md. Read AGENTS.md first. Review four areas: (1) requirements conformance, (2) security (contact.php input handling, rate limiting, storage, .htaccess, XSS, headers), (3) accessibility (WCAG 2.1 AA …), (4) maintainability … Do NOT modify any files. … Output a numbered list of at most 12 findings, most important first. For each: ID, area, file:line, the problem, a concrete suggested fix, and severity. … Finish with one line stating overall verdict.
+
+**Agent verdict (verbatim):** "The site largely meets the requirements and has no high-severity issues. Fix R-01 to R-07 (headers, localized server errors, the unguarded storage call, the 404 routing, focus management and PHP type checks) before the CP-04 quality checkpoint."
+
+**Complete findings and my decisions** (each verified by reading the cited lines, then re-tested on the live site, commit `2830d9f`):
+
+| ID | Area | Agent finding (summary) | Decision | Reason / evidence |
+|---|---|---|---|---|
+| R-01 | Security | No CSP, HSTS or Permissions-Policy in `.htaccess` | **Corrected** | Added all three, but the agent's `HSTS … env=HTTPS` would never fire: TLS is terminated by InfinityFree's proxy, so `HTTPS` is unset in Apache. Sent HSTS unconditionally (http is redirected anyway). Live check: `strict-transport-security: max-age=31536000`, CSP present, page still renders. |
+| R-02 | FR-09 | Server error codes ignored; rate-limited user not told to wait | **Accepted** | `invalid_*` now mapped to field errors, 429 → new localized `rateLimited` message (kk/ru/en). |
+| R-03 | FR-03 bug | `localStorage.setItem` without try/catch in LanguageSwitcher can throw and block navigation | **Accepted** | Verified line 15; removed (LangProvider already persists inside try/catch). |
+| R-04 | FR-11 | `/projects` dropped to Home; `/foo` showed Home not 404; agent also wanted a real HTTP 404 | **Corrected** | Fixed path handling (`/projects` → `/kk/projects`, `/foo` → localized 404; verified live). The HTTP-404 part is not possible for an SPA on static hosting without server-side routing; documented as a limitation. |
+| R-05 | WCAG 2.4.3 | No scroll/focus reset on route change; `#privacy` link didn't scroll; `<main>` not focusable | **Accepted** | Layout effect: scroll top + focus `<main tabIndex=-1>`, or scroll to hash. Verified: `scrollY=0 focus=main`, privacy section in view. |
+| R-06 | WCAG 2.1.1 | Escape closes menu but focus lost; icons not aria-hidden | **Accepted** | Focus returns to the menu button; icons `aria-hidden`. |
+| R-07 | Security | Non-string JSON fields cast to "Array" + PHP warning may leak path | **Accepted** | Type check + `display_errors=0`. Live: `{"name":["x","y"]}` → `400 invalid_name`. |
+| R-08 | Privacy | Fixed salt makes IP hashes brute-forceable; no size cap / 90-day enforcement | **Rejected** | Hashes are kept only for the 1-hour rate-limit window and live in a web-denied folder; adding a server secret file adds secret-management risk on a free host for little gain. 90-day deletion is a manual task for the student (docs/06 §6). Recorded as residual risk. |
+| R-09 | WCAG 4.1.3 | Live regions mounted with content; no required indication | Partly accepted | `aria-required` added; persistent live region deferred to the next iteration. |
+| R-10 | Maintainability | Hard-coded "Main"/"Mobile" aria-labels, duplicated profile URLs, unused `langNames`/`NavLink` type | Deferred | Valid, low severity; listed as next refactoring. |
+| R-11 | A11y | Language buttons read as "K K"; no `lang` attribute | Deferred | Low severity; next iteration. |
+| R-12 | Semantics | `aria-label` on `<p>`; `role=list` structure in Education | Partly accepted | Removed the `aria-label` on `<p>`; list restructure deferred. |
+
+**Summary required by the brief:** ≥ 3 accepted (R-02, R-03, R-05, R-06, R-07), ≥ 1 corrected (R-01, R-04), ≥ 1 rejected (R-08) — each with reason and live-site evidence.
