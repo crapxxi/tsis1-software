@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useLang } from '@/lang/LangContext';
+import { useLang } from '@/lang/hooks';
 import { isLang } from '@/content/languages';
 
 const ORDER = ['kk', 'ru', 'en'] as const;

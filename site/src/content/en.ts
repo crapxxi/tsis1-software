@@ -39,6 +39,7 @@ const en: Content = {
     logoAlt: 'Alikhan Turugeldiyev — homepage',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
+    skipLink: 'Skip to content',
   },
   home: {
     tagline: 'Information Systems student at KBTU · backend developer',
@@ -75,7 +76,7 @@ const en: Content = {
     previous: {
       school: 'Gymnasium School No. 13, Almaty',
       detail:
-        'Secondary education. It was here that my interest in mathematics and programming began.',
+        'Secondary education before KBTU.',
     },
     labels: {
       now: 'Now',
@@ -100,7 +101,7 @@ const en: Content = {
   },
   projects: {
     intro:
-      'A selection of things I have built. Every project below started as a question I wanted to answer for myself.',
+      'Projects I have built. All links lead to public pages.',
     items: [
       {
         title: 'DIUM',

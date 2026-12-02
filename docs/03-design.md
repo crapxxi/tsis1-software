@@ -81,7 +81,7 @@ Inner pages: page H1 → vertical timeline (Education) or responsive card grid (
 | DD-04 | No authentication | Login-protected area | **+** no credentials to leak; matches "no private content published". **−** private photos are not possible (none planned). |
 
 ## 5. Reused components and licenses
-See `docs/02-content-privacy.md §2` (React, React Router, Vite, Tailwind: MIT; lucide-react: ISC; Inter: OFL-1.1). The project's own code is MIT (`LICENSE`).
+See `docs/02-content-privacy.md §2` (React, React Router, Vite, Tailwind: MIT; lucide-react: ISC). Fonts: system font stack — no third-party font requests (privacy). The project's own code is MIT (`LICENSE`).
 
 ## 6. UML
 - Sequence diagram, language switch + contact submit: [`diagrams/sequence.mmd`](diagrams/sequence.mmd)

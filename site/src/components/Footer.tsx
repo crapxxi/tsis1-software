@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Send } from 'lucide-react';
-import { useContent, useLang } from '@/lang/LangContext';
+import { useContent, useLang } from '@/lang/hooks';
 
 export default function Footer() {
   const lang = useLang();
@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-[960px] px-4 sm:px-6 py-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <p className="text-sm text-slate-500">© 2026 Alikhan Turugeldiyev</p>
+          <p className="text-sm text-slate-500">© 2026 {c.meta.siteTitle}</p>
 
           <div className="flex items-center gap-4">
             {social.map(({ label, href, Icon }) => (

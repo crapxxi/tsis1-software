@@ -59,6 +59,7 @@ export interface Content {
     logoAlt: string;
     menuOpen: string;
     menuClose: string;
+    skipLink: string;
   };
   home: {
     tagline: string;

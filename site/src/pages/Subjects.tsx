@@ -1,6 +1,6 @@
 import PageShell from '@/components/PageShell';
 import Reveal from '@/components/Reveal';
-import { useContent } from '@/lang/LangContext';
+import { useContent } from '@/lang/hooks';
 
 export default function Subjects() {
   const c = useContent();
@@ -12,7 +12,7 @@ export default function Subjects() {
       intro={c.subjects.intro}
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {c.subjects.items.map((subject, i) => (
+        {c.subjects.items.map((subject) => (
           <Reveal key={subject.name} className="h-full">
             <article className="h-full rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
               <h2 className="font-semibold text-slate-900 leading-snug">{subject.name}</h2>

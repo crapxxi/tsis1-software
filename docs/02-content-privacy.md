@@ -43,7 +43,6 @@ Sources of truth: facts supplied by the student in chat (2026-12-02) and the stu
 | Item | Source | Owner | License |
 |---|---|---|---|
 | Icons (GitHub, LinkedIn, Telegram, UI icons) | lucide-react | Lucide contributors | ISC |
-| Font Inter | Google Fonts / rsms | Rasmus Andersson | SIL OFL 1.1 |
 | Tailwind CSS | npm | Tailwind Labs | MIT |
 | React, React Router, Vite | npm | Meta / Remix / Vite contributors | MIT |
 | Photos | — | none used | — |

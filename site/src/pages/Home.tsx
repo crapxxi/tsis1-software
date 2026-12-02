@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import Reveal from '@/components/Reveal';
-import { useContent, useLang } from '@/lang/LangContext';
+import { useContent, useLang } from '@/lang/hooks';
 
 export default function Home() {
   const lang = useLang();
@@ -11,13 +11,12 @@ export default function Home() {
   const facts = [c.home.facts.study, c.home.facts.stack, c.home.facts.interests];
 
   return (
-    <PageShell title="" description={c.meta.homeDescription}>
-      <span className="sr-only">{c.meta.homeTitle}</span>
+    <PageShell title={c.meta.homeTitle} description={c.meta.homeDescription} hideHeading>
       <Reveal>
         <section className="py-6 sm:py-10">
           <p className="text-sm font-medium uppercase tracking-wide text-teal-700">{c.home.tagline}</p>
           <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
-            Alikhan Turugeldiyev
+            {c.meta.siteTitle}
           </h1>
           <p className="mt-3 flex items-center gap-1.5 text-slate-500" aria-label={c.home.location}>
             <MapPin size={16} aria-hidden="true" />
@@ -42,7 +41,7 @@ export default function Home() {
       </Reveal>
 
       <Reveal>
-        <section aria-label={c.home.facts.study.title} className="mt-6 grid gap-4 sm:grid-cols-3">
+        <section className="mt-6 grid gap-4 sm:grid-cols-3">
           {facts.map((fact) => (
             <div
               key={fact.title}

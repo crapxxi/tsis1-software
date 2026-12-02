@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import PageShell from '@/components/PageShell';
 import Reveal from '@/components/Reveal';
-import { useContent } from '@/lang/LangContext';
+import { useContent } from '@/lang/hooks';
 
 export default function Projects() {
   const c = useContent();

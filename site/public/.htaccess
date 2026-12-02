@@ -1,0 +1,30 @@
+# InfinityFree / Apache configuration (NFR-05, NFR-09, DD-01)
+AddDefaultCharset UTF-8
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Never route private data through the SPA fallback
+  RewriteRule ^private/ - [F,L]
+
+  # SPA fallback: unknown paths go to index.html (React Router handles them)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<FilesMatch "\.(log|json)$">
+  Require all denied
+</FilesMatch>

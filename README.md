@@ -36,4 +36,4 @@ npm run build      # outputs site/dist
 Agent instructions: [AGENTS.md](AGENTS.md).
 
 ## License
-Code: MIT (see [LICENSE](LICENSE)). Personal text content © 2026 Alikhan Turugeldiyev, all rights reserved. Third-party licenses: React, Vite, Tailwind, React Router (MIT), lucide (ISC), Inter (OFL-1.1).
+Code: MIT (see [LICENSE](LICENSE)). Personal text content © 2026 Alikhan Turugeldiyev, all rights reserved. Third-party licenses: React, Vite, Tailwind, React Router (MIT), lucide (ISC).

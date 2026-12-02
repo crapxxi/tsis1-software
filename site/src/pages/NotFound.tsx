@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageShell from '@/components/PageShell';
 import Reveal from '@/components/Reveal';
-import { useContent, useLang } from '@/lang/LangContext';
+import { useContent, useLang } from '@/lang/hooks';
 
 export default function NotFound() {
   const lang = useLang();

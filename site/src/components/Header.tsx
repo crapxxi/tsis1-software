@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
-import { useContent, useLang } from '@/lang/LangContext';
+import { useContent, useLang } from '@/lang/hooks';
 
 export default function Header() {
   const lang = useLang();

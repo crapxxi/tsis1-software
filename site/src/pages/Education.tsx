@@ -1,6 +1,6 @@
 import PageShell from '@/components/PageShell';
 import Reveal from '@/components/Reveal';
-import { useContent } from '@/lang/LangContext';
+import { useContent } from '@/lang/hooks';
 
 export default function Education() {
   const c = useContent();
