@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.*
+site/public/private/*.log
+site/public/private/*.json
+.DS_Store
+*.zip
