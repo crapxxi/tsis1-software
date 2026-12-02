@@ -49,7 +49,9 @@ export default function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...values, lang }),
       });
-      if (res.ok) {
+      // Require the endpoint's JSON contract: a 200 HTML page (e.g. no PHP) is not a success.
+      const data: unknown = await res.json().catch(() => null);
+      if (res.ok && (data as { ok?: unknown } | null)?.ok === true) {
         setStatus('success');
         setValues(EMPTY);
       } else {
