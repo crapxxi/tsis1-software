@@ -29,7 +29,7 @@ document.querySelectorAll('code.language-mermaid').forEach(c => {{ const d=docum
 mermaid.initialize({{startOnLoad:false, theme:'neutral'}}); mermaid.run().then(()=>document.body.dataset.ready='1');
 </script></body></html>"""
 
-diag = "# Diagrams (editable sources in docs/diagrams/)\n\n## Sequence diagram — language switch and contact submit\n\n```mermaid\n"+read('docs/diagrams/sequence.mmd')+"\n```\n\n## Component diagram\n\n```mermaid\n"+read('docs/diagrams/component.mmd')+"\n```\n\n## Use-case diagram (PlantUML source)\n\n```\n"+read('docs/diagrams/use-case.puml')+"\n```\n"
+diag = "# Diagrams (editable sources in docs/diagrams/)\n\n## Sequence diagram — language switch and contact submit\n\n```mermaid\n"+read('docs/diagrams/sequence.mmd')+"\n```\n\n## Component diagram\n\n```mermaid\n"+read('docs/diagrams/component.mmd')+"\n```\n\n## Use-case diagram (PlantUML source: docs/diagrams/use-case.puml)\n\n```mermaid\n"+read('docs/diagrams/use-case.mmd')+"\n```\n"
 report = page("01 Report — Vibe-Coded Personal Website", [read('docs/01-requirements.md'), read('docs/02-content-privacy.md'), read('docs/03-design.md'), diag, read('docs/04-bolt-initial-prompt.md'), read('docs/06-testing.md'), read('docs/08-launch.md')])
 ai = page("03 AI Evidence — Prompts, Responses and Evaluation", [read('docs/07-ai-evidence.md'), read('docs/04-bolt-initial-prompt.md')])
 open(sys.argv[1]+'/report.html','w',encoding='utf-8').write(report)

@@ -86,4 +86,4 @@ See `docs/02-content-privacy.md §2` (React, React Router, Vite, Tailwind: MIT; 
 ## 6. UML
 - Sequence diagram, language switch + contact submit: [`diagrams/sequence.mmd`](diagrams/sequence.mmd)
 - Component diagram: [`diagrams/component.mmd`](diagrams/component.mmd)
-- Use-case diagram (PlantUML): [`diagrams/use-case.puml`](diagrams/use-case.puml)
+- Use-case diagram (PlantUML): [`diagrams/use-case.puml`](diagrams/use-case.puml) · rendered in the report from the Mermaid copy [`diagrams/use-case.mmd`](diagrams/use-case.mmd)

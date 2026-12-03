@@ -1,0 +1,21 @@
+flowchart LR
+    Reviewer(["Actor: Teacher / Recruiter"]) -- "is a" --> Visitor(["Actor: Visitor"])
+    Student(["Actor: Student (site owner)"])
+
+    subgraph System["Personal website (kk / ru / en)"]
+        direction TB
+        UC1("UC1 View home and introduction")
+        UC2("UC2 Switch language")
+        UC3("UC3 View education")
+        UC4("UC4 View completed subjects")
+        UC5("UC5 View projects")
+        UC6("UC6 View activities and plans")
+        UC7("UC7 Send contact message")
+        UC8("UC8 Read privacy statement")
+        UC10("UC10 Validate input")
+        UC9("UC9 Read stored messages (File Manager)")
+    end
+
+    Visitor --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8
+    UC7 -. "include" .-> UC10
+    Student --> UC9
