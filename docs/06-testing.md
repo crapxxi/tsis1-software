@@ -12,20 +12,20 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | TC-04 | Default language | Clear storage, browser lang `ru-RU`, open `/` | Redirects to `/ru/` | L | ✅ D: first visit to http://…/ with a ru browser → /ru |
 | TC-05 | `lang` + metadata | On each language check `<html lang>`, `<title>`, meta description | `kk`/`ru`/`en`; localized title & description | L, D | ✅ L+D: lang kk/ru/en, localized title + meta description on all 24 routes |
 | TC-06 | Responsive 375 px | DevTools iPhone SE/12, all pages | No horizontal scroll, hamburger menu works, Escape closes | L, D | ✅ L: 320 px and 375 px iframes, 8 routes: scrollWidth = viewport, hamburger visible, Escape closes; after D-02 the KK/RU/EN switcher is in the mobile header |
-| TC-07 | Responsive 768/1280/1920 | Resize | Grid 2/3 columns, no overlap | L | ⚠️ 1280 and 1440 px ✅ (screenshots); 768 px not measured yet |
+| TC-07 | Responsive 768/1280/1920 | Resize | Grid 2/3 columns, no overlap | L | ⚠️ 1280 and 1440 px ✅ (screenshots); 768 px: ❌ first run (student, 2026-12-03) — horizontal scroll, see D-05; ✅ after fix in local build: 11 pages × kk/ru/en, no overflow at 768 and 1024 px (scrollWidth = clientWidth); needs redeploy to confirm live |
 | TC-08 | Links | Run link checker on all routes ×3 langs | No 4xx/5xx; externals open in new tab with `noopener` | D | ✅ curl: dium.kz, kodta.me, t.me, 4 GitHub links = 200; LinkedIn = 999 (bot block, opens in a browser); all external links have target=_blank rel=noopener noreferrer |
 | TC-09 | Form — empty/invalid | Submit empty form; invalid email; message of 5 chars | Localized inline errors, `aria-invalid`, nothing sent | L, D | ✅ L: empty → 3 localized "required" messages + focus on first field; invalid → 3 localized length/format messages, aria-invalid set |
 | TC-10 | Form — success | Submit valid data | Localized success banner; line appended to `private/messages.log` | D | ✅ D: 200 {"ok":true}, localized success banner |
 | TC-11 | Form — server failure | Rename/disable `contact.php` (or offline) and submit | Localized error banner, no crash (graceful failure) | L | ✅ L (after D-01): with no PHP, the localized error banner is shown |
 | TC-12 | Form — server validation & abuse | `curl` POST invalid email, honeypot filled, >10 KB body, GET request, 6 posts in an hour | 400/400/413/405/429 JSON responses, no data stored | D | ✅ D: GET 405, bad email 400, honeypot 400, 11 KB 413, form-encoded 415, 6th message/hour 429 |
 | TC-13 | Private folder | Open `https://<site>/private/messages.log` | 403 Forbidden | D | ✅ D: /private/messages.log → 403 Forbidden (InfinityFree error page) |
-| TC-14 | Accessibility — automated | Lighthouse (mobile) on Home, Contact | Accessibility ≥ 90 | D | ⏳ Lighthouse to be run by student in Chrome DevTools (see §6) |
-| TC-15 | Accessibility — keyboard | Tab from top on Home and Contact | Skip link first, visible focus on every control, menu operable | L | ⚠️ skip link is the first focusable element and focus rings exist in code; full manual Tab walk-through to be done by student |
-| TC-16 | Browser compatibility | Chrome, Firefox, Safari macOS, Safari iOS / Android Chrome | Renders and works identically | D | ⚠️ Chrome 1xx macOS ✅; Firefox / Safari / phone to be checked by student |
+| TC-14 | Accessibility — automated | Lighthouse (mobile) on Home, Contact | Accessibility ≥ 90 | D | ✅ Lighthouse 13.5.0 mobile, 2026-12-03: Accessibility 100 on `/en` and `/kk/contact` (evidence/lighthouse-en-mobile.html, evidence/lighthouse-kk-contact-mobile.html) |
+| TC-15 | Accessibility — keyboard | Tab from top on Home and Contact | Skip link first, visible focus on every control, menu operable | L | ✅ skip link is the first focusable element and focus rings exist in code; manual Tab walk-through on `/kk` and `/kk/contact` by student, 2026-12-03: focus moves through all interactive elements |
+| TC-16 | Browser compatibility | Chrome, Firefox, Safari macOS, Safari iOS / Android Chrome | Renders and works identically | D | ⚠️ Chrome macOS ✅; Safari macOS ✅ (no encoding issues; Tab reaches links with Option+Tab, Safari's default); Firefox not checked; phone: student reported text alignment/typography concerns — not reproduced at 393 px, no overflow, system font stack by design |
 | TC-17 | 404 | Open `/en/does-not-exist` and `/xx/` | Localized 404 with link home | L, D | ✅ L+D: /en/zzz, /ru/zzz, /kk/zzz → localized 404 + home link. Note: an unknown language (/xx/) redirects to the detected language instead of 404 (by design, DD-01) |
 | TC-18 | HTTPS | Open `http://<site>/` | 301 → `https://` ; valid certificate | D | ✅ D: http:// → https:// (301), valid certificate, no browser warning |
 | TC-19 | Kazakh/Cyrillic encoding | View KK pages on deployed site | ә ғ қ ң ө ұ ү һ і render; `Content-Type: text/html; charset=UTF-8` | D | ✅ D: ә ғ қ ң ө ұ ү һ і render on the KK pages; <meta charset="UTF-8"> + AddDefaultCharset UTF-8 |
-| TC-20 | Performance | Lighthouse mobile Performance; transfer size | ≥ 85; ≤ 500 KB | D | ⚠️ transfer ≈ 81 KB gzip (JS 75.8 + CSS 3.7 + HTML 0.7) ✅ ≤ 500 KB; Lighthouse score by student |
+| TC-20 | Performance | Lighthouse mobile Performance; transfer size | ≥ 85; ≤ 500 KB | D | ⚠️ transfer ≈ 81 KB gzip (JS 75.8 + CSS 3.7 + HTML 0.7) ✅ ≤ 500 KB; ✅ Lighthouse mobile Performance 98 (`/en`) and 94 (`/kk/contact`) (LCP 1.8–2.5 s, TBT 0–10 ms, CLS 0, 83 KiB); Best Practices 100, SEO 91 (robots.txt was missing; added after the test, not yet re-measured) |
 | TC-21 | Secrets | `git grep -iE "password|secret|api[_-]?key|token"` | No secrets in repo | repo | ✅ `git grep` finds no secrets in code |
 | TC-22 | Manual user test | Another person completes 4 tasks (find school, switch to KK, open a project, send message) | Completed without help; feedback recorded | D | ⏳ student + one other person |
 
@@ -45,9 +45,9 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | AC-10 | US-06 | FR-09, NFR-05 | TC-10, TC-11, TC-12 | ✅ |
 | AC-11 | US-06 | FR-10, NFR-04 | TC-13, content review | ✅ |
 | AC-12 | US-07 | NFR-01 | TC-06, TC-07 | ✅ |
-| AC-13 | US-07 | NFR-03 | TC-14, TC-15 | ⚠️ (TC-14/15 by student) |
+| AC-13 | US-07 | NFR-03 | TC-14, TC-15 | ✅ |
 | — | — | NFR-05 | TC-12, TC-13, TC-18, TC-21 | ✅ |
-| — | — | NFR-06 | TC-20 | ⚠️ |
+| — | — | NFR-06 | TC-20 | ✅ |
 | — | — | NFR-08 | TC-16 | ⚠️ |
 | — | — | NFR-09 | TC-19 | ✅ |
 | — | — | FR-11 | TC-17 | ✅ |
@@ -61,6 +61,8 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | D-02 | TC-06 vs wireframe | On mobile the language switcher was hidden inside the hamburger menu (wireframe shows it in the header) | d27dab7 | ✅ TC-06 |
 | D-03 | translation review | Russian used «Активность» instead of glossary term «Деятельность» | a84770f | ✅ TC-01 |
 | D-04 | translation review | KK/RU name misspelt by Bolt (Әлихан Тұрүгелдиев / Тургельдиев), Kazakh grammar errors, 2 invented claims | ac18cbf | ✅ manual review |
+| D-05 | TC-07 (student) | At 768 px the KK header overflowed by 56 px: desktop nav (`md` breakpoint) plus longer Kazakh labels pushed the language switcher off-screen → horizontal scroll | breakpoint `md` → `lg` in Header.tsx (commit pending) | ✅ no overflow at 768/1024 on all pages, local build; live after redeploy |
+| D-06 | TC-16 (student, phone) | Kazakh typo «студенты» → «студенті» (hero tagline, home intro); long uppercase tracked tagline hard to read on phone | kk.ts, Home.tsx (commit pending) | ✅ local build |
 
 ## 4. Manual user test (TC-22)
 
