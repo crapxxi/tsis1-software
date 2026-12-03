@@ -14,7 +14,7 @@ export default function Home() {
     <PageShell title={c.meta.homeTitle} description={c.meta.homeDescription} hideHeading>
       <Reveal>
         <section className="py-6 sm:py-10">
-          <p className="text-sm font-medium uppercase tracking-wide text-teal-700">{c.home.tagline}</p>
+          <p className="text-sm font-medium text-teal-700">{c.home.tagline}</p>
           <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
             {c.meta.siteTitle}
           </h1>

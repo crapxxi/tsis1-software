@@ -54,7 +54,7 @@ export default function Header() {
             AT
           </Link>
 
-          <nav aria-label="Main" className="hidden md:block">
+          <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {links.map((l) => (
                 <li key={l.to}>
@@ -66,14 +66,14 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="ml-auto md:ml-0">
+          <div className="ml-auto lg:ml-0">
             <LanguageSwitcher ariaLabel={c.footer.langLabel} />
           </div>
 
           <button
             ref={toggleRef}
             type="button"
-            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded text-slate-700 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? c.header.menuClose : c.header.menuOpen}
@@ -84,7 +84,7 @@ export default function Header() {
         </div>
 
         {open && (
-          <div id="mobile-nav" className="md:hidden border-t border-slate-200 pb-4 pt-2">
+          <div id="mobile-nav" className="lg:hidden border-t border-slate-200 pb-4 pt-2">
             <nav aria-label="Mobile" className="flex flex-col">
               {links.map((l) => (
                 <NavLink key={l.to} to={l.to} end={l.end} className={navClass}>
