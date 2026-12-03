@@ -12,7 +12,7 @@ Subject: `Software Engineering - TSIS #01 - Turugeldiyev Alikhan`
 | T3 | Design + UML | ✅ | docs/03-design.md, docs/diagrams/ |
 | T4 | Vibe-coded implementation | ✅ Bolt.new (hit monthly free limit) → finished in Claude Code | site/, docs/04-bolt-initial-prompt.md |
 | T5 | Three languages | ✅ kk/ru/en reviewed; name = «Алихан Туругельдиев» | site/src/content/ |
-| T6 | Testing + traceability | ✅ 21/22 run (Lighthouse 94–98 perf, 100 a11y; Tab; Safari; 768 px fixed); ⏳ TC-22 user test, Firefox/phone re-check | docs/06-testing.md |
+| T6 | Testing + traceability | ✅ 22/22 run (Lighthouse 94–98 perf, 100 a11y; Tab; Safari Mac + iPhone; 768 px fixed; user test A. A. 2026-12-04); only Firefox not checked (TC-16 ⚠️) | docs/06-testing.md |
 | T7 | AI evidence + agentic review | ✅ 6 exchanges, 12 review findings (5 accepted, 2 corrected, 1 rejected) | docs/07-ai-evidence.md |
 | T8 | Deploy + reflection | ✅ live, tag v1.0.0 | docs/08-launch.md |
 
@@ -29,14 +29,10 @@ Subject: `Software Engineering - TSIS #01 - Turugeldiyev Alikhan`
 - 04_Demo.txt ✅
 
 ## Remaining — student only
-1. `git push origin main` (latest fix/docs commits); optionally tag v1.0.1 on 41f4139.
-2. Live check after deploy: /kk at 768 px, phone, contact form (send one test message, then delete it from htdocs/private/messages.log).
-3. Firefox check (TC-16); phone re-check if text alignment/fonts still look off (send a screenshot).
-4. Manual user test with one other person → docs/06 §4 (TC-22).
-5. Teacher checkpoint notes → docs/01 §10.
-6. Read and personalize the reflection in docs/08 (it must be your own words for the demo).
-7. Delete test messages in htdocs/private/messages.log via File Manager.
-8. `sh tools/make-pdfs.sh` (01_Report.pdf still has the old docs/06), then send the e-mail with 01_Report.pdf, repo link, 03_AI_Evidence.pdf, 04_Demo.txt.
+Done 2026-12-04: live check (768 px, phone, contact form), messages.log deleted, TC-22 user test, checkpoint log (no formal checkpoints), reflection rewritten.
+1. `git push origin main` after the final commit (optionally tag v1.0.1).
+2. Optional: Firefox check (TC-16).
+3. Open the final PDFs, skim them (01_Report.pdf, 03_AI_Evidence.pdf), then send the e-mail to kibo.kz.contact.01@gmail.com — subject `Software Engineering - TSIS #01 - Turugeldiyev Alikhan`, attach 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt, include the repo link. Not to z.aldamuratov@kbtu.kz.
 
 ## Deferred improvements (from review)
 R-09 persistent live region · R-10 aria-label strings/profile links in content · R-11 full language names on switcher · R-12 Education list semantics · pre-render static HTML per page.

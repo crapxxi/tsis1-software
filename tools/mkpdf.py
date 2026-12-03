@@ -20,7 +20,7 @@ code {{ font-size: 8.8pt; }} blockquote {{ border-left: 3px solid #115e59; margi
 .cover {{ text-align:center; margin-top: 70mm; }} .cover h1 {{ border:0; page-break-before: avoid; font-size: 24pt; }}
 .mermaid {{ text-align:center; margin: 10px 0; }} hr {{ border:0; }}
 </style></head><body>
-<div class="cover"><h1>{html.escape(title)}</h1><p>Software Engineering — TSIS #01<br>Turugeldiyev Alikhan · KBTU, School of Information Technology and Engineering, Information Systems<br>Live site: https://alikhan-turugeldiyev.freehosting.dev/<br>Repository: https://github.com/crapxxi/tsis1-software (tag v1.0.0)<br>Date: 2026-12-02</p></div>
+<div class="cover"><h1>{html.escape(title)}</h1><p>Software Engineering — TSIS #01<br>Turugeldiyev Alikhan · KBTU, School of Information Technology and Engineering, Information Systems<br>Live site: https://alikhan-turugeldiyev.freehosting.dev/<br>Repository: https://github.com/crapxxi/tsis1-software (tag v1.0.1)<br>Date: 2026-12-04</p></div>
 <div id="c"></div>
 <script>
 const md = {json.dumps(md)};

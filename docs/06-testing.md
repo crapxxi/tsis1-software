@@ -1,6 +1,6 @@
 # T6 · Testing, Security and Quality
 
-Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ not yet run. Executed 2026-12-02 on release v1.0.0. Env: **L** = local build (`npm run preview`), **D** = deployed HTTPS site.
+Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ not yet run. Executed 2026-12-02 on release v1.0.0 and re-tested 2026-12-03/04 (Lighthouse, keyboard, browsers, 768 px, user test); fixes shipped as v1.0.1. Env: **L** = local build (`npm run preview`), **D** = deployed HTTPS site.
 
 ## 1. Test cases
 
@@ -21,13 +21,13 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | TC-13 | Private folder | Open `https://<site>/private/messages.log` | 403 Forbidden | D | ✅ D: /private/messages.log → 403 Forbidden (InfinityFree error page) |
 | TC-14 | Accessibility — automated | Lighthouse (mobile) on Home, Contact | Accessibility ≥ 90 | D | ✅ Lighthouse 13.5.0 mobile, 2026-12-03: Accessibility 100 on `/en` and `/kk/contact` (evidence/lighthouse-en-mobile.html, evidence/lighthouse-kk-contact-mobile.html) |
 | TC-15 | Accessibility — keyboard | Tab from top on Home and Contact | Skip link first, visible focus on every control, menu operable | L | ✅ skip link is the first focusable element and focus rings exist in code; manual Tab walk-through on `/kk` and `/kk/contact` by student, 2026-12-03: focus moves through all interactive elements |
-| TC-16 | Browser compatibility | Chrome, Firefox, Safari macOS, Safari iOS / Android Chrome | Renders and works identically | D | ⚠️ Chrome macOS ✅; Safari macOS ✅ (no encoding issues; Tab reaches links with Option+Tab, Safari's default); Firefox not checked; phone: student reported text alignment/typography concerns — not reproduced at 393 px, no overflow, system font stack by design |
+| TC-16 | Browser compatibility | Chrome, Firefox, Safari macOS, Safari iOS / Android Chrome | Renders and works identically | D | ⚠️ Chrome macOS ✅; Safari macOS ✅; Safari iOS ✅ (iPhone 16 Pro, other tester, 2026-12-04) (no encoding issues; Tab reaches links with Option+Tab, Safari's default); Firefox not checked; phone: student reported text alignment/typography concerns — not reproduced at 393 px, no overflow, system font stack by design |
 | TC-17 | 404 | Open `/en/does-not-exist` and `/xx/` | Localized 404 with link home | L, D | ✅ L+D: /en/zzz, /ru/zzz, /kk/zzz → localized 404 + home link. Note: an unknown language (/xx/) redirects to the detected language instead of 404 (by design, DD-01) |
 | TC-18 | HTTPS | Open `http://<site>/` | 301 → `https://` ; valid certificate | D | ✅ D: http:// → https:// (301), valid certificate, no browser warning |
 | TC-19 | Kazakh/Cyrillic encoding | View KK pages on deployed site | ә ғ қ ң ө ұ ү һ і render; `Content-Type: text/html; charset=UTF-8` | D | ✅ D: ә ғ қ ң ө ұ ү һ і render on the KK pages; <meta charset="UTF-8"> + AddDefaultCharset UTF-8 |
 | TC-20 | Performance | Lighthouse mobile Performance; transfer size | ≥ 85; ≤ 500 KB | D | ⚠️ transfer ≈ 81 KB gzip (JS 75.8 + CSS 3.7 + HTML 0.7) ✅ ≤ 500 KB; ✅ Lighthouse mobile Performance 98 (`/en`) and 94 (`/kk/contact`) (LCP 1.8–2.5 s, TBT 0–10 ms, CLS 0, 83 KiB); Best Practices 100, SEO 91 (robots.txt was missing; added after the test, not yet re-measured) |
 | TC-21 | Secrets | `git grep -iE "password|secret|api[_-]?key|token"` | No secrets in repo | repo | ✅ `git grep` finds no secrets in code |
-| TC-22 | Manual user test | Another person completes 4 tasks (find school, switch to KK, open a project, send message) | Completed without help; feedback recorded | D | ⏳ student + one other person |
+| TC-22 | Manual user test | Another person completes 4 tasks (find school, switch to KK, open a project, send message) | Completed without help; feedback recorded | D | ✅ A. A., 2026-12-04, iPhone 16 Pro, Safari: no difficulties, everything worked as expected (see §4) |
 
 ## 2. Requirements traceability
 
@@ -61,14 +61,14 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | D-02 | TC-06 vs wireframe | On mobile the language switcher was hidden inside the hamburger menu (wireframe shows it in the header) | d27dab7 | ✅ TC-06 |
 | D-03 | translation review | Russian used «Активность» instead of glossary term «Деятельность» | a84770f | ✅ TC-01 |
 | D-04 | translation review | KK/RU name misspelt by Bolt (Әлихан Тұрүгелдиев / Тургельдиев), Kazakh grammar errors, 2 invented claims | ac18cbf | ✅ manual review |
-| D-05 | TC-07 (student) | At 768 px the KK header overflowed by 56 px: desktop nav (`md` breakpoint) plus longer Kazakh labels pushed the language switcher off-screen → horizontal scroll | breakpoint `md` → `lg` in Header.tsx (commit pending) | ✅ no overflow at 768/1024 on all pages, local build; live after redeploy |
-| D-06 | TC-16 (student, phone) | Kazakh typo «студенты» → «студенті» (hero tagline, home intro); long uppercase tracked tagline hard to read on phone | kk.ts, Home.tsx (commit pending) | ✅ local build |
+| D-05 | TC-07 (student) | At 768 px the KK header overflowed by 56 px: desktop nav (`md` breakpoint) plus longer Kazakh labels pushed the language switcher off-screen → horizontal scroll | 41f4139 — breakpoint `md` → `lg` in Header.tsx | ✅ no overflow at 768/1024 on all pages; redeployed 2026-12-04, student re-checked live |
+| D-06 | TC-16 (student, phone) | Kazakh typo «студенты» → «студенті» (hero tagline, home intro); long uppercase tracked tagline hard to read on phone | 41f4139 — kk.ts, Home.tsx | ✅ redeployed 2026-12-04 |
 
 ## 4. Manual user test (TC-22)
 
 | Tester (initials only) | Date | Device | Task results | Feedback | Changes made |
 |---|---|---|---|---|---|
-| _to fill by student_ | | | | | |
+| A. A. | 2026-12-04 | iPhone 16 Pro, Safari (iOS), live site | Completed the tasks without help; no difficulties | Everything worked as expected | None needed |
 
 ## 5. Security and dependability review
 
@@ -81,7 +81,9 @@ Result legend: ✅ pass · ⚠️ partly run · ❌ fail (defect logged) · ⏳ 
 | Graceful failure | Form shows localized error on network/server failure (TC-11); 404 page (TC-17) |
 | Backup | Git repo (GitHub) + Bolt project + local `dist/` archive tagged `v1.0.0` |
 
-## 6. How to finish the remaining checks (student)
+## 6. Remaining checks (status 2026-12-04)
+
+Done: Lighthouse (TC-14, TC-20), keyboard (TC-15), Safari macOS/iOS, 768 px (TC-07), manual user test (TC-22). Still open: Firefox (TC-16). Original instructions kept below for reference.
 1. Chrome → open the live site → DevTools → **Lighthouse** → Mobile → run on `/en` and `/kk/contact`; save the reports into `evidence/` and fill TC-14, TC-20.
 2. Press **Tab** from the top of `/kk` and `/kk/contact`; confirm the skip link appears first and every control shows a focus ring (TC-15).
 3. Open the site in Safari/Firefox and on a phone (TC-16, TC-07 at 768 px on a tablet or DevTools).

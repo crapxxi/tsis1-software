@@ -126,7 +126,10 @@
 
 ## 10. Iterations and teacher checkpoint log
 
-| Iteration | Dates | Goal | Checkpoint | What changed after checkpoint |
+No formal teacher checkpoints (CP-01 … CP-05) were held: the student was told that the work could proceed without them. Feedback came from self-review, an agentic review (docs/07-ai-evidence.md), Lighthouse and manual testing instead; changes made after each round are recorded in the defect log (docs/06-testing.md §3).
+
+| Iteration | Dates | Goal | Checkpoint | What changed |
 |---|---|---|---|---|
-| It-1 | 2026-12-02 → 12-03 | Requirements, design, first vibe-coded version | CP-01 Requirements, CP-02 Design, CP-03 Prototype | _to fill after each checkpoint_ |
-| It-2 | 2026-12-04 → 12-06 | Contact backend, quality, deploy | CP-04 Quality, CP-05 Launch | _to fill_ |
+| It-1 | 2026-12-02 → 12-03 | Requirements, design, first vibe-coded version, deploy | none held | Agentic review findings R-01–R-07, R-12 applied; Lighthouse/keyboard/browser checks run |
+| It-2 | 2026-12-04 → 12-06 | Quality fixes, final test round, submission | none held | D-05 header overflow at 768 px, D-06 Kazakh typo, robots.txt; redeployed 2026-12-04 |
+
